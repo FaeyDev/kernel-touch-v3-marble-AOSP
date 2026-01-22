@@ -1,0 +1,34 @@
+# Scroll Optimizion Script @zaidannn7
+# Version = v1
+# Please use credit if u use any part of this module!
+MODDATE=$(date +"%d-%m-%Y %r")
+loggtw=$(cat /storage/emulated/0/scrolloptlog.txt | grep -o Logging)
+logdirec=/storage/emulated/0/scrolloptlog.txt
+
+# Enable vendor scroll opt perf
+resetprop ro.vendor.perf.scroll_opt true
+
+# Enable Default Scrolling Cache
+resetprop persist.sys.scrollingcache 2
+
+# Foreground CPU
+echo "0-7" >/dev/cpuset/foreground/cpus
+
+startlogging() {
+echo "Scroll Optimization Enabled! and all tweak has been executed! at ${MODDATE}" >>$logdirec
+
+echo "" >>$logdirec
+}
+
+if [[ "${loggtw}" == "Logging" ]]; then
+startlogging;
+else
+sleep 1
+echo "- Scroll Optimization Logging System!
+- @zaidannn7 ">/storage/emulated/0/scrolloptlog.txt
+sleep 1
+echo "" >>$logdirec
+sleep 1
+startlogging;
+fi
+
